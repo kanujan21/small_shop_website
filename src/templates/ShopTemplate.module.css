@@ -1,0 +1,69 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex-grow: 1;
+}
+
+.floatingAction {
+  position: fixed;
+  bottom: var(--space-xl);
+  right: var(--space-xl);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: flex-end;
+}
+
+.fab {
+  border-radius: var(--radius-full) !important;
+  box-shadow: 0 8px 32px rgba(34, 197, 94, 0.4);
+  padding: 12px 24px !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.whatsappIcon {
+  font-size: 1.25rem;
+}
+
+.backToTop {
+  position: fixed;
+  bottom: calc(var(--space-xl) + 80px);
+  right: var(--space-xl);
+  width: 44px;
+  height: 44px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+}
+
+.backToTop:hover {
+  transform: translateY(-5px);
+  background-color: var(--accent-color);
+}
+
+@media (max-width: 480px) {
+  .fab span:first-child {
+    display: none;
+  }
+}
+
+:global([data-theme='dark']) .backToTop {
+  background-color: var(--accent-color);
+  color: #020617;
+}

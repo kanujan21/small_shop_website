@@ -1,0 +1,101 @@
+.productGridSection {
+  padding: var(--space-xxl) 0;
+  background-color: var(--bg-color);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.title {
+  font-size: var(--font-size-3xl);
+  color: var(--primary-color);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.02em;
+}
+
+.accentText {
+  color: var(--accent-color);
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: var(--font-size-lg);
+}
+
+.filterBar {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  overflow-x: auto;
+  padding: 8px 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.filterBar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 991px) {
+  .filterBar {
+    justify-content: center;
+    overflow-x: visible;
+  }
+}
+
+.filterButton {
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+}
+
+.filterButton:hover {
+  transform: translateY(-2px);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.filterButton.active {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xl);
+}
+
+@media (max-width: 991px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+}
+
+@media (max-width: 576px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+:global([data-theme='dark']) .filterButton {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: var(--text-muted);
+}
+
+:global([data-theme='dark']) .filterButton.active {
+  background-color: var(--accent-color);
+  color: #020617;
+  border-color: var(--accent-color);
+}
+
+:global([data-theme='dark']) .filterButton:hover {
+  border-color: var(--accent-color);
+}

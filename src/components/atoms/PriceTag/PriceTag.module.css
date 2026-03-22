@@ -1,0 +1,21 @@
+.priceTag {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: -0.01em;
+}
+
+.currency {
+  font-size: var(--font-size-sm);
+  margin-right: 2px;
+  vertical-align: super;
+}
+
+.amount {
+  font-size: var(--font-size-xl);
+}
+
+:global([data-theme='dark']) .priceTag {
+  color: var(--accent-color);
+}
